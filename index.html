@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Website Detection</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed);
+        }
+        .card {
+            width: 420px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            color: white;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #22c55e;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #16a34a;
+        }
+        .hint {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Phishing Website Detection</h1>
+
+        <form action="/predict" method="POST">
+            <label for="link">Enter Website URL</label>
+            <input
+                type="text"
+                id="link"
+                name="link"
+                placeholder="https://example.com"
+                required
+            />
+
+            <label for="model">Select Model</label>
+            <select id="model" name="model" required>
+                <option value="1">Decision Tree</option>
+                <option value="2">Random Forest</option>
+            </select>
+
+            <button type="submit">Check URL</button>
+            <div class="hint">Tip: include https:// for best results</div>
+        </form>
+    </div>
+</body>
+</html>

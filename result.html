@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detection Result</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed);
+        }
+        .card {
+            width: 500px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .status {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .safe { color: #22c55e; }
+        .danger { color: #ef4444; }
+        .url {
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            word-break: break-all;
+            font-size: 14px;
+        }
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        a {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+        }
+        .back { background: #64748b; }
+        .visit { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Phishing Detector Result</h1>
+
+        {% if pred %}
+            <div class="status safe">✅ Legitimate Website</div>
+        {% else %}
+            <div class="status danger">⚠️ Phishing Website</div>
+        {% endif %}
+
+        <div class="url">{{ link }}</div>
+
+        <div class="actions">
+            <a href="/" class="back">⬅ Back</a>
+            <a href="{{ link }}" target="_blank" class="visit">🔗 Visit Link</a>
+        </div>
+    </div>
+</body>
+</html>
